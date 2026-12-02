@@ -119,6 +119,7 @@ foreach ($obj->report_appointments_period($start, $end) as $row) {
 $appointmentTotal = 0;
 foreach ($appointments as $total) { $appointmentTotal += $total; }
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -312,6 +313,7 @@ foreach ($appointments as $total) { $appointmentTotal += $total; }
 
         /* PRINT DESIGN */
 
+        @page { margin: 15mm; }
         @media print {
 
             .navbar,
@@ -335,12 +337,12 @@ foreach ($appointments as $total) { $appointmentTotal += $total; }
 
             .card-box {
                 box-shadow: none;
-                border: 1px solid #ccc;
+                border: none;
             }
 
             .stat-card {
                 background: white;
-                border: 1px solid #ccc;
+                border: none;
             }
 
             .table thead th {
@@ -446,7 +448,7 @@ foreach ($appointments as $total) { $appointmentTotal += $total; }
 
             <a href="households.php">Households</a>
 
-            <a href="medicines.php">Medicines</a>
+            <a href="medicines.php">Medical Supplies</a>
 
             <a href="reports.php" class="active">Reports</a>
 
@@ -491,6 +493,7 @@ foreach ($appointments as $total) { $appointmentTotal += $total; }
             </p>
 
 
+            <p class="no-print text-muted">For a clean report, disable Headers and footers in the browser print settings.</p>
             <!-- REPORT FILTER -->
 
             <div class="card-box no-print">

@@ -239,16 +239,16 @@ $residents = $obj->show_residents();
 <a href="users.php">Users</a>
 <a href="residents.php" class="active">Residents</a>
 <a href="households.php">Households</a>
-<a href="medicines.php">Medicines</a>
+<a href="medicines.php">Medical Supplies</a>
 <a href="reports.php">Reports</a>
             <a href="patient_records.php">Patient Records</a>
 </div>
             <main class="col-md-9 col-lg-10 main-content">
                 <div class="page-header mb-4"><h2>Resident Records</h2></div>
-                <div class="card-box"><h5>Registered Residents</h5><div class="table-responsive"><table class="table table-striped table-bordered">
-<thead><tr><th>ID</th><th>Name</th><th>Birthday</th><th>Sex</th><th>Address</th><th>Contact</th><th>Health Condition</th></tr></thead>
+                <div class="card-box"><h5>Registered Residents</h5><div class="table-responsive"><input class="form-control mb-3" data-search="records" placeholder="Search records"><table id="records" class="table table-striped table-bordered">
+<thead><tr><th>Name</th><th>Birthday</th><th>Sex</th><th>Address</th><th>Contact</th><th>Health Condition</th></tr></thead>
 <tbody><?php foreach ($residents as $resident) { ?><tr>
-<td><?php echo htmlspecialchars($resident['resident_id']); ?></td>
+
 <td><?php echo htmlspecialchars($resident['first_name'] . ' ' . $resident['last_name']); ?></td>
 <td><?php echo htmlspecialchars($resident['birth_date'] ?? ''); ?></td>
 <td><?php echo htmlspecialchars($resident['sex'] ?? ''); ?></td>
@@ -260,5 +260,5 @@ $residents = $obj->show_residents();
             </main>
         </div>
     </div>
-</body>
+<script>document.querySelectorAll('[data-search]').forEach(function(input){input.addEventListener('input',function(){var table=document.getElementById(input.dataset.search);table.querySelectorAll('tbody tr').forEach(function(row){row.hidden=!row.textContent.toLowerCase().includes(input.value.toLowerCase());});});});</script></body>
 </html>

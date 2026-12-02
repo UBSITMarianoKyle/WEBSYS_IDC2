@@ -365,6 +365,7 @@ $maternal['Scheduled Health Visits'] = $obj->report_health_visits_count();
                 <span>Barangay Tawang Health System</span>
 
             </a>
+
             <div class="d-flex align-items-center gap-3">
 
                 <span class="d-none d-md-inline">
@@ -411,9 +412,7 @@ $maternal['Scheduled Health Visits'] = $obj->report_health_visits_count();
                     Households
                 </a>
 
-                <a href="medicines.php">
-                    Medicines
-                </a>
+                <a href="medicines.php">Medical Supplies</a>
 
                 <a href="reports.php">
                     Reports

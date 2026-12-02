@@ -59,7 +59,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     }
 }
-$users = $pdo->query('SELECT user_id, username, role, status FROM users ORDER BY user_id DESC')->fetchAll(PDO::FETCH_ASSOC);
+$view = 'active';
+if(isset($_GET['view']) && $_GET['view']=='inactive') $view='inactive';
+$q = $pdo->prepare('SELECT user_id, username, role, status FROM users WHERE status=? ORDER BY username');
+$q->execute([$view]);
+$users=$q->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -287,7 +291,7 @@ $users = $pdo->query('SELECT user_id, username, role, status FROM users ORDER BY
 <a href="users.php" class="active">Users</a>
 <a href="residents.php">Residents</a>
 <a href="households.php">Households</a>
-<a href="medicines.php">Medicines</a>
+<a href="medicines.php">Medical Supplies</a>
 <a href="reports.php">Reports</a>
             <a href="patient_records.php">Patient Records</a>
 </div>
@@ -302,10 +306,10 @@ $users = $pdo->query('SELECT user_id, username, role, status FROM users ORDER BY
 <div class="col-md-3"><label class="form-label">Role</label><select name="role" class="form-select"><option value="resident">Resident</option><option value="bhw">BHW</option><option value="nurse">Nurse</option><option value="mho">MHO</option><option value="admin">Admin</option></select></div>
 <div class="col-md-2 d-flex align-items-end"><button type="submit" name="add_user" class="btn btn-main w-100">Add User</button></div>
 </form></div>
-<div class="card-box"><h5>User Accounts</h5><div class="table-responsive"><table class="table table-striped table-bordered">
-<thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>
+<div class="card-box"><h5>User Accounts</h5><p><a class="btn btn-outline-primary" href="?view=active">Active users</a> <a class="btn btn-outline-secondary" href="?view=inactive">Inactive users / Reactivate</a></p><div class="table-responsive"><input class="form-control mb-3" data-search="records" placeholder="Search records"><table id="records" class="table table-striped table-bordered">
+<thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Action</th></tr></thead><tbody>
 <?php foreach ($users as $user) { ?><tr>
-<td><?php echo htmlspecialchars($user['user_id']); ?></td><td><?php echo htmlspecialchars($user['username']); ?></td>
+<td><?php echo htmlspecialchars($user['username']); ?></td>
 <td><?php echo htmlspecialchars($user['role']); ?></td><td><?php echo htmlspecialchars($user['status']); ?></td>
 <td><form method="post" class="d-flex gap-2">
 <input type="hidden" name="token" value="<?php echo htmlspecialchars($_SESSION['admin_token']); ?>">
@@ -318,5 +322,5 @@ $users = $pdo->query('SELECT user_id, username, role, status FROM users ORDER BY
             </main>
         </div>
     </div>
-</body>
+<script>document.querySelectorAll('[data-search]').forEach(function(input){input.addEventListener('input',function(){var table=document.getElementById(input.dataset.search);table.querySelectorAll('tbody tr').forEach(function(row){row.hidden=!row.textContent.toLowerCase().includes(input.value.toLowerCase());});});});</script></body>
 </html>

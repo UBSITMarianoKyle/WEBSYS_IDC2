@@ -41,7 +41,7 @@ function h($value) {
 
             <div class="table-responsive">
 
-                <table class="table table-striped table-hover">
+                <input class="form-control mb-3" data-search="records" placeholder="Search records"><table id="records" class="table table-striped table-hover">
 
                     <thead>
                         <tr>
@@ -98,4 +98,4 @@ function h($value) {
         </div>
     </div>
 
-</main></div></div></body></html>
+</main></div></div><script>document.querySelectorAll('[data-search]').forEach(function(input){input.addEventListener('input',function(){var table=document.getElementById(input.dataset.search);table.querySelectorAll('tbody tr').forEach(function(row){row.hidden=!row.textContent.toLowerCase().includes(input.value.toLowerCase());});});});</script></body></html>

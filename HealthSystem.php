@@ -10,6 +10,27 @@
             $this->pdo = $pdo;
         }
 
+        public function resident_household_numbers()
+        {
+            $fetch = "SELECT DISTINCT household_no FROM residents WHERE household_no IS NOT NULL AND TRIM(household_no) != '' ORDER BY household_no ASC";
+            return $this->pdo->query($fetch)->fetchAll();
+        }
+        public function resident_household_exists($number)
+        {
+            $q = $this->pdo->prepare("SELECT household_no FROM residents WHERE household_no = ?");
+            $q->execute([$number]);
+            return $q->fetch() != false;
+        }
+        public function household_numbers()
+        {
+            return $this->pdo->query("SELECT household_no FROM households ORDER BY household_no")->fetchAll();
+        }
+        public function household_exists($number)
+        {
+            $q = $this->pdo->prepare("SELECT household_no FROM households WHERE household_no = ?");
+            $q->execute([$number]);
+            return $q->fetch() != false;
+        }
         public function register($username, $password, $role)
         {
             $check = "SELECT * FROM users WHERE username = :username";
@@ -373,6 +394,13 @@
                 ":minimum_stock" => $minimum_stock,
                 ":expiration_date" => $expiration_date
             ]);
+        }
+
+        public function supply_names()
+        {
+            $fetch = "SELECT DISTINCT medicine_name FROM medicines ORDER BY medicine_name ASC";
+            $result = $this->pdo->query($fetch);
+            return $result->fetchAll();
         }
 
         public function show_medicines()
@@ -881,7 +909,7 @@
         public function report_todayconsultations()
         {
             $fetch = "SELECT COUNT(*) FROM consultations
-     WHERE consultation_date = CURDATE()";
+     WHERE DATE(consultation_date) = CURDATE()";
             $result = $this->pdo->query($fetch);
             return $result->fetchColumn();
         }
@@ -959,7 +987,7 @@
         public function report_consultations_period_3($date)
         {
             $fetch = "SELECT COUNT(*) FROM consultations
-         WHERE consultation_date = ?";
+         WHERE DATE(consultation_date) = ?";
             $result = $this->pdo->prepare($fetch);
             $result->execute([$date]);
             return $result->fetchColumn();

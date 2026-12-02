@@ -439,9 +439,7 @@
             </a>
 <a href="health_visits.php">Scheduled Health Visits</a>
 
-            <a href="medicines.php">
-                Medicine Inventory
-            </a>
+            <a href="medicines.php">Medical Supplies</a>
 
         </div>
 
@@ -560,7 +558,7 @@
                 <table class="data-table">
 
                     <tr>
-                        <th>ID</th>
+                        
                         <th>Resident</th>
                         <th>Vaccine</th>
                         <th>Dose</th>
@@ -573,7 +571,7 @@
 
                         <?php foreach($vaccinations as $row): ?>
                             <tr>
-                                <td><?php echo (int)$row['vaccination_id']; ?></td>
+                                
                                 <td><?php echo htmlspecialchars($row['first_name'] . " " . $row['last_name'], ENT_QUOTES, 'UTF-8'); ?></td>
                                 <td><?php echo htmlspecialchars($row['vaccine_name'], ENT_QUOTES, 'UTF-8'); ?></td>
                                 <td><?php echo (int)$row['dose_number']; ?></td>
@@ -595,7 +593,7 @@
                     <?php else: ?>
 
                         <tr>
-                            <td colspan="7" class="empty">No vaccination records found.</td>
+                            <td colspan="6" class="empty">No vaccination records found.</td>
                         </tr>
 
                     <?php endif; ?>

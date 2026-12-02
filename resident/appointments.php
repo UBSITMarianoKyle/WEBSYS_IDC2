@@ -496,7 +496,7 @@
 
                             <thead>
                                 <tr>
-                                    <th>Appointment ID</th>
+                                    
                                     <th>Service Type</th>
                                     <th>Date and Time</th>
                                     <th>Status</th>
@@ -512,9 +512,7 @@
 
                                         <tr>
 
-                                            <td>
-                                                <?php echo (int)$row['appointment_id']; ?>
-                                            </td>
+                                            
 
                                             <td>
                                                 <?php echo htmlspecialchars($row['service_type'], ENT_QUOTES, 'UTF-8'); ?>
@@ -564,7 +562,7 @@
                                 <?php else: ?>
 
                                     <tr>
-                                        <td colspan="5"
+                                        <td colspan="4"
                                             class="text-center text-muted py-4">
 
                                             No appointments found.

@@ -5,6 +5,7 @@
 
     $obj = new HealthSystem($pdo);
     $error = "";
+    $households = $obj->household_numbers();
 
     if(isset($_POST['register_btn'])){
 
@@ -26,6 +27,7 @@
 
         if(!hash_equals($_SESSION["register_token"], $_POST["register_token"] ?? "")){ $error="Invalid request."; }
         else if(trim($fname)==="" || trim($lname)==="" || !filter_var($username,FILTER_VALIDATE_EMAIL)){ $error="Enter a valid name and email."; }
+        else if(!$obj->household_exists($household_no)){ $error = "Select an existing household number."; }
         else if($password != $confirm_password){
             $error = "Passwords do not match.";
         }
@@ -243,15 +245,16 @@
                     </div>
 
                     <div class="col-md-12">
-                        <label class="form-label">Address</label>
+                        <label class="form-label">Address (optional)</label>
                         <textarea name="address"
                                   class="form-control" rows="2"></textarea>
                     </div>
 
                     <div class="col-md-6">
                         <label class="form-label">Household Number</label>
-                        <input type="text" name="household_no"
-                               class="form-control" maxlength="30">
+                        <input name="household_no" data-list="household_numbers" class="form-control" maxlength="30" required autocomplete="off">
+                        <select hidden id="household_numbers"><?php foreach($households as $h){ ?><option value="<?php echo htmlspecialchars($h['household_no']); ?>"></option><?php } ?></select>
+                        <small>Search or select an existing household number.</small>
                     </div>
 
                     <div class="col-md-6">
@@ -337,5 +340,5 @@
     </div>
 </div>
 
-<script>function togglePassword(b){const p=b.parentElement.querySelector("input");p.type=p.type==="password"?"text":"password";b.querySelector("i").className=p.type==="text"?"bi bi-eye-slash":"bi bi-eye";b.setAttribute("aria-label",p.type==="text"?"Hide password":"Show password");}</script></body>
+<script>function togglePassword(b){const p=b.parentElement.querySelector("input");p.type=p.type==="password"?"text":"password";b.querySelector("i").className=p.type==="text"?"bi bi-eye-slash":"bi bi-eye";b.setAttribute("aria-label",p.type==="text"?"Hide password":"Show password");}</script><script src="search_dropdown.js"></script></body>
 </html>

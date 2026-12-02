@@ -9,5 +9,5 @@
 <a class="" href="vaccinations.php">Vaccinations</a>
 
 
-<a href="medicines.php">Medicines</a><a href="appointments.php">Appointments</a>
+<a href="medicines.php">Medical Supplies</a><a href="appointments.php">Appointments</a>
 </aside><main class="col-md-9 col-lg-10 main-content">
