@@ -414,7 +414,7 @@
                 Barangay Tawang Health System | Resident Portal
             </div>
 
-        <div class="card p-3 mt-3"><h5>Available Medicines</h5><p>Check medicine availability at the health center.</p><a class="btn btn-primary" href="available_medicines.php">View Medicines</a></div></main>
+        <div class="card p-3 mt-3"><h5>Available Medicines</h5><p>Check medicine availability at the health center.</p><a class="btn btn-primary" href="available_medicines.php">Available Medicines</a></div></main>
 
     </div>
 </div>

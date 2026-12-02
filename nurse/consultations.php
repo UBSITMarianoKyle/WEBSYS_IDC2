@@ -429,9 +429,7 @@
             </a>
 <a href="health_visits.php">Scheduled Health Visits</a>
 
-            <a href="medicines.php">
-                Medicine Inventory
-            </a>
+            <a href="medicines.php">Medical Supplies</a>
 
         </div>
 
@@ -528,7 +526,7 @@
                 <table class="data-table">
 
                     <tr>
-                        <th>ID</th>
+                        
                         <th>Resident</th>
                         <th>Date and Time</th>
                         <th>Symptoms</th>
@@ -540,7 +538,7 @@
 
                         <?php foreach($consultations as $row): ?>
                             <tr>
-                                <td><?php echo (int)$row['consultation_id']; ?></td>
+                                
                                 <td><?php echo htmlspecialchars($row['first_name'] . " " . $row['last_name'], ENT_QUOTES, 'UTF-8'); ?></td>
                                 <td><?php echo date("M d, Y - h:i A", strtotime($row['consultation_date'])); ?></td>
                                 <td><?php echo htmlspecialchars($row['symptoms'] ?? '', ENT_QUOTES, 'UTF-8'); ?></td>
@@ -552,7 +550,7 @@
                     <?php else: ?>
 
                         <tr>
-                            <td colspan="6" class="empty">No consultations found.</td>
+                            <td colspan="5" class="empty">No consultations found.</td>
                         </tr>
 
                     <?php endif; ?>

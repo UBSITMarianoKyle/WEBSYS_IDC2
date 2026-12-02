@@ -415,9 +415,7 @@
             </a>
 <a href="health_visits.php">Scheduled Health Visits</a>
 
-            <a href="medicines.php">
-                Medicine Inventory
-            </a>
+            <a href="medicines.php">Medical Supplies</a>
 
         </div>
 
@@ -469,7 +467,7 @@
                 <table class="data-table">
 
                     <tr>
-                        <th>ID</th>
+                        
                         <th>Resident</th>
                         <th>Service Type</th>
                         <th>Date and Time</th>
@@ -490,7 +488,7 @@
                         ?>
 
                         <tr>
-                            <td><?php echo (int)$row['appointment_id']; ?></td>
+                            
                             <td><?php echo htmlspecialchars($row['first_name'] . " " . $row['last_name'], ENT_QUOTES, 'UTF-8'); ?></td>
                             <td><?php echo htmlspecialchars($row['service_type'], ENT_QUOTES, 'UTF-8'); ?></td>
                             <td><?php echo date("M d, Y - h:i A", strtotime($row['appointment_date'])); ?></td>
@@ -535,7 +533,7 @@
 
                     <?php if($shown == 0): ?>
                         <tr>
-                            <td colspan="7" class="empty">No appointments found.</td>
+                            <td colspan="6" class="empty">No appointments found.</td>
                         </tr>
                     <?php endif; ?>
 

@@ -225,7 +225,7 @@
 <a href="users.php">Users</a>
 <a href="residents.php">Residents</a>
 <a href="households.php">Households</a>
-<a href="medicines.php">Medicines</a>
+<a href="medicines.php">Medical Supplies</a>
 <a href="reports.php">Reports</a>
             <a href="patient_records.php">Patient Records</a>
 </div>

@@ -10,6 +10,7 @@
     }
 
     $obj = new HealthSystem($pdo);
+    $households = $obj->household_numbers();
     $url_id = $_GET['url_id'] ?? 0;
 
     $row = $obj->show_updated_resident($url_id);
@@ -52,6 +53,7 @@
         else if(!in_array($sex, ['', 'Male', 'Female', 'Other'], true)){
             $error = "Invalid sex.";
         }
+        else if(!$obj->household_exists($household_no)){ $error = "Select an existing household number."; }
         else if(strlen($fname) > 100 || strlen($lname) > 100 ||
                 strlen($household_no) > 30 || strlen($contact) > 20 ||
                 strlen($emergency_contact) > 100 || strlen($emergency_phone) > 20){
@@ -267,9 +269,10 @@
                     <div class="col-md-6">
                         <label class="form-label">Household Number</label>
 
-                        <input type="text" name="household_no"
+                        <input type="text" name="household_no" list="household_numbers" required
                                class="form-control" maxlength="30"
                                value="<?php echo htmlspecialchars($row['household_no'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                        <datalist id="household_numbers"><?php foreach($households as $h){ ?><option value="<?php echo htmlspecialchars($h['household_no']); ?>"><?php } ?></datalist>
                     </div>
 
                     <div class="col-md-6">

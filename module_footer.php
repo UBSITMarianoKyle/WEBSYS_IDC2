@@ -1,1 +1,1 @@
-</main></div></div></body></html>
+<script>document.querySelectorAll('[data-search]').forEach(function(input){input.addEventListener('input',function(){var table=document.getElementById(input.dataset.search);table.querySelectorAll('tbody tr').forEach(function(row){row.hidden=!row.textContent.toLowerCase().includes(input.value.toLowerCase());});});});</script></main></div></div><script src="../search_dropdown.js"></script></body></html>
