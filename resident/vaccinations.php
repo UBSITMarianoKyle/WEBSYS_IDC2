@@ -244,16 +244,6 @@
 
                                 <div class="col-md-6">
                                     <div class="info-label">
-                                        Vaccination ID
-                                    </div>
-
-                                    <div class="info-value">
-                                        <?php echo (int)$row['vaccination_id']; ?>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="info-label">
                                         Vaccine Name
                                     </div>
 

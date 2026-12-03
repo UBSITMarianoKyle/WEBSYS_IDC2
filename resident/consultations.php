@@ -239,7 +239,7 @@
                         <div class="card-header d-flex justify-content-between flex-wrap gap-2">
 
                             <span>
-                                Consultation #<?php echo (int)$row['consultation_id']; ?>
+                                Consultation
                             </span>
 
                             <span class="consultation-date">
@@ -251,26 +251,6 @@
                         <div class="card-body">
 
                             <div class="row g-3">
-
-                                <div class="col-md-6">
-                                    <div class="info-label">
-                                        Consultation ID
-                                    </div>
-
-                                    <div class="info-value">
-                                        <?php echo (int)$row['consultation_id']; ?>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-6">
-                                    <div class="info-label">
-                                        Staff ID
-                                    </div>
-
-                                    <div class="info-value">
-                                        <?php echo (int)$row['staff_id']; ?>
-                                    </div>
-                                </div>
 
                                 <div class="col-12">
                                     <div class="info-label">

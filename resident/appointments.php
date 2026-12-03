@@ -61,6 +61,10 @@
 
             $appointment_date = str_replace("T", " ", $appointment_date) . ":00";
 
+            try { $pdo->beginTransaction();
+            $lock=$pdo->prepare("SELECT resident_id FROM residents WHERE resident_id=? FOR UPDATE"); $lock->execute([$resident_id]);
+            $dup=$pdo->prepare("SELECT 1 FROM appointments WHERE resident_id=? AND service_type=? AND appointment_date=? AND status IN ('pending','approved')"); $dup->execute([$resident_id,$service_type,$appointment_date]);
+            if($dup->fetchColumn()){ $pdo->rollBack(); $error="You already requested this appointment."; } else {
             $result = $obj->add_appointment(
                 $resident_id,
                 $service_type,
@@ -69,12 +73,14 @@
             );
 
             if($result){
+                $pdo->commit();
                 header("location: appointments.php?success=1");
                 exit();
             }
             else{
-                $error = "Failed to submit appointment.";
+                $pdo->rollBack(); $error = "Failed to submit appointment.";
             }
+            } } catch(Throwable $e){ if($pdo->inTransaction()) $pdo->rollBack(); error_log($e->getMessage()); $error="Unable to save appointment."; }
         }
     }
 

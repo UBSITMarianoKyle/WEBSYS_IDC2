@@ -31,11 +31,10 @@ if($_SERVER['REQUEST_METHOD']=='POST' && $role!='resident'){
             $_POST['medicine_id']=$matches[0];
             $_POST['resident_id']=null;
             if($_POST['transaction_type']=='stock_out'){
-                if(empty($_POST['resident_choice'])) throw new PDOException('Select a resident');
-                $matches=[];
-                foreach($obj->show_residents() as $r){if(strcasecmp($r['first_name'].' '.$r['last_name'],trim($_POST['resident_choice']))==0) $matches[]=$r['resident_id'];}
-                if(count($matches)!=1) throw new PDOException('Select a unique resident');
-                $_POST['resident_id']=$matches[0];
+                $recipient=filter_var($_POST['resident_choice']??'',FILTER_VALIDATE_INT);
+                $q=$pdo->prepare('SELECT resident_id FROM residents WHERE resident_id=?'); $q->execute([$recipient]);
+                if(!$recipient || !$q->fetch()) throw new PDOException('Select a resident');
+                $_POST['resident_id']=$recipient;
             }
             if($qty<=0){ $error='Enter a positive quantity.'; }
             else{ if(!in_array($_POST['transaction_type'] ?? '', ['stock_in','stock_out'], true)) throw new PDOException('Invalid type'); if(!$obj->change_medicine_stock((int)$_POST['medicine_id'], $_POST['transaction_type']=='stock_in'?null:($_POST['resident_id'] ?: null), $_SESSION['ID'], $_POST['transaction_type'], $qty, $_POST['remarks'])) throw new PDOException('Stock update failed'); header('Location: '.basename($_SERVER['PHP_SELF'])); exit; }
@@ -91,7 +90,7 @@ require __DIR__.'/module_header.php';
 <form method="post" class="row g-3"><input type="hidden" name="token" value="<?= e($_SESSION['supply_token']) ?>"><input type="hidden" name="transaction_type" value="<?= e($mode) ?>">
 <div class="col-md-5"><label>Search supply / batch</label><input name="supply_choice" data-list="supplies" class="form-control" placeholder="Search supply name or batch number" required autocomplete="off"><select hidden id="supplies"><?php foreach($allItems as $item): if($mode=='stock_out' && ($item['quantity']<=0 || (!empty($item['expiration_date']) && $item['expiration_date']<date('Y-m-d')))) continue; ?><option value="<?= e($item['medicine_name'].' / '.$item['batch_number'].' / '.$category_labels[$item['category']]) ?>"></option><?php endforeach; ?></select></div>
 <div class="col-md-2"><label>Quantity</label><input name="quantity" type="number" min="1" class="form-control" required></div>
-<?php if($mode=='stock_out'): ?><div class="col-md-5"><label>Search resident</label><input name="resident_choice" data-list="recipients" class="form-control" placeholder="Search resident name" required autocomplete="off"><select hidden id="recipients"><?php foreach($obj->show_residents() as $r): ?><option value="<?= e($r['first_name'].' '.$r['last_name']) ?>"></option><?php endforeach; ?></select></div><?php endif; ?>
+<?php if($mode=='stock_out'): ?><div class="col-md-5"><label>Search resident</label><select name="resident_choice" data-resident-search class="form-select" required><option value="">Select resident</option><?php foreach($obj->show_residents() as $r): ?><option value="<?= e($r['resident_id']) ?>"><?= e($r['first_name'].' '.$r['last_name'].' — '.($r['household_no'] ?: 'Unassigned').' — '.$r['address'].' — '.$r['birth_date']) ?></option><?php endforeach; ?></select></div><?php endif; ?>
 <div class="col-md-6"><label>Remarks</label><input name="remarks" class="form-control" required></div><div><button name="issue" class="btn btn-primary">Record <?= $mode=='stock_in'?'stock-in':'stock-out' ?></button></div></form></div>
 <div class="card p-3 table-responsive"><h2 class="h5">Stock transaction history</h2><input class="form-control mb-3" data-search="transactions" placeholder="Search transaction records"><table id="transactions" class="table"><tr><th>Date</th><th>Supply</th><th>Type</th><th>Quantity</th><th>Recipient</th><th>Remarks</th></tr><?php foreach($obj->show_medicine_transactions() as $t): ?><tr><td><?= e($t['transaction_date']) ?></td><td><?= e($t['medicine_name']) ?></td><td><?= e($t['transaction_type']) ?></td><td><?= e($t['quantity']) ?></td><td><?= e(trim(($t['first_name']??'').' '.($t['last_name']??'')) ?: 'General use') ?></td><td><?= e($t['remarks']) ?></td></tr><?php endforeach; ?></table></div><?php endif; ?>
 <?php require __DIR__.'/module_footer.php'; ?>

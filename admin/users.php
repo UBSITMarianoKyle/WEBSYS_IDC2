@@ -26,8 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $password = $_POST['password'] ?? '';
                 $role = $_POST['role'] ?? '';
                 if (!filter_var($username, FILTER_VALIDATE_EMAIL) || strlen($password) < 8 ||
-                    !in_array($role, ['admin', 'bhw', 'nurse', 'mho', 'resident'])) {
-                    $error = 'Enter a valid email, password (8+ characters), and role.';
+                    !in_array($role, ['admin', 'bhw', 'nurse', 'mho'])) {
+                    $error = 'Enter a valid staff email, password (8+ characters), and role. Residents must use the registration page.';
                 } else {
                     $check = $pdo->prepare('SELECT user_id FROM users WHERE username = ?');
                     $check->execute([$username]);
@@ -299,11 +299,11 @@ $users=$q->fetchAll();
                 <div class="page-header mb-4"><h2>Manage Users</h2></div>
                 <?php if ($message != '') { ?><div class="alert alert-success"><?php echo htmlspecialchars($message); ?></div><?php } ?>
 <?php if ($error != '') { ?><div class="alert alert-danger"><?php echo htmlspecialchars($error); ?></div><?php } ?>
-<div class="card-box"><h5>Add User</h5><form method="post" class="row g-3">
+<div class="card-box"><h5>Add Staff User</h5><p>For residents, use the <a href="../register.php">resident registration page</a>.</p><form method="post" class="row g-3">
 <input type="hidden" name="token" value="<?php echo htmlspecialchars($_SESSION['admin_token']); ?>">
 <div class="col-md-4"><label class="form-label">Email / Username</label><input type="email" name="username" class="form-control" required></div>
 <div class="col-md-3"><label class="form-label">Password</label><input type="password" name="password" minlength="8" class="form-control" required></div>
-<div class="col-md-3"><label class="form-label">Role</label><select name="role" class="form-select"><option value="resident">Resident</option><option value="bhw">BHW</option><option value="nurse">Nurse</option><option value="mho">MHO</option><option value="admin">Admin</option></select></div>
+<div class="col-md-3"><label class="form-label">Role</label><select name="role" class="form-select"><option value="bhw">BHW</option><option value="nurse">Nurse</option><option value="mho">MHO</option><option value="admin">Admin</option></select></div>
 <div class="col-md-2 d-flex align-items-end"><button type="submit" name="add_user" class="btn btn-main w-100">Add User</button></div>
 </form></div>
 <div class="card-box"><h5>User Accounts</h5><p><a class="btn btn-outline-primary" href="?view=active">Active users</a> <a class="btn btn-outline-secondary" href="?view=inactive">Inactive users / Reactivate</a></p><div class="table-responsive"><input class="form-control mb-3" data-search="records" placeholder="Search records"><table id="records" class="table table-striped table-bordered">

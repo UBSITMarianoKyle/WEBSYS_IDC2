@@ -5,7 +5,7 @@
 
     $obj = new HealthSystem($pdo);
     $error = "";
-    $households = $obj->household_numbers();
+
 
     if(isset($_POST['register_btn'])){
 
@@ -18,7 +18,7 @@
         $birth_date = $_POST['birth_date'];
         $sex = $_POST['sex'];
         $address = $_POST['address'];
-        $household_no = $_POST['household_no'];
+        $household_no = null;
         $contact = $_POST['contact'];
         $health_condition = $_POST['health_condition'];
         $allergies = $_POST['allergies'];
@@ -27,7 +27,7 @@
 
         if(!hash_equals($_SESSION["register_token"], $_POST["register_token"] ?? "")){ $error="Invalid request."; }
         else if(trim($fname)==="" || trim($lname)==="" || !filter_var($username,FILTER_VALIDATE_EMAIL)){ $error="Enter a valid name and email."; }
-        else if(!$obj->household_exists($household_no)){ $error = "Select an existing household number."; }
+        else if(!valid_profile_fields($fname,$lname,$birth_date,$sex,$contact,$emergency_contact,$emergency_phone)){ $error = "Check your birth date, name and contact numbers."; }
         else if($password != $confirm_password){
             $error = "Passwords do not match.";
         }
@@ -36,6 +36,7 @@
         }
         else{
 
+            try { $pdo->beginTransaction();
             $result = $obj->register($username, $password, 'resident');
 
             if($result){
@@ -58,6 +59,7 @@
                 );
 
                 if($result){
+                    $pdo->commit();
                     header("location:login.php?registered=1");
                     exit();
                 }
@@ -68,6 +70,8 @@
             else{
                 $error = "Registration failed. Username may already exist.";
             }
+            if($pdo->inTransaction()) $pdo->rollBack();
+            } catch(Throwable $e){ if($pdo->inTransaction()) $pdo->rollBack(); error_log($e->getMessage()); $error="Registration failed. Check your details or email."; }
         }
     }
 ?>
@@ -252,9 +256,7 @@
 
                     <div class="col-md-6">
                         <label class="form-label">Household Number</label>
-                        <input name="household_no" data-list="household_numbers" class="form-control" maxlength="30" required autocomplete="off">
-                        <select hidden id="household_numbers"><?php foreach($households as $h){ ?><option value="<?php echo htmlspecialchars($h['household_no']); ?>"></option><?php } ?></select>
-                        <small>Search or select an existing household number.</small>
+                        <p class="form-control-plaintext">Not assigned yet. Health staff will assign your household after registration.</p>
                     </div>
 
                     <div class="col-md-6">

@@ -176,6 +176,19 @@
                 padding: 20px;
             }
         }
+        .print-header { display: none; }
+        @media print {
+            @page { margin: 12mm; }
+            .navbar, .sidebar, .no-print, .page-header, .alert, .mobile-menu-toggle { display: none !important; }
+            body { background: white !important; color: black !important; }
+            .main-content { width: 100% !important; max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+            .print-header { display: block !important; }
+            .profile-card { box-shadow: none !important; border: 1px solid #aaa; margin-bottom: 10px; break-inside: avoid; }
+            .profile-card .card-header, .profile-card .card-body { padding: 8px 12px; }
+            .info-value { background: white; min-height: 0; padding: 5px; }
+            .profile-card .col-md-6 { width: 50%; }
+            .profile-card .row { --bs-gutter-y: .4rem; }
+        }
     </style>
 <link rel="stylesheet" href="../mobile_additions.css"></head>
 
@@ -259,9 +272,31 @@
 
             <?php if($row): ?>
 
-                <!-- EDIT PROFILE -->
-                <div class="d-flex justify-content-end mb-3">
+                <div class="print-header text-center">
+<div class="text-center mb-2">
 
+                <img src="../brgylogo.png"
+                     width="80"
+                     alt="Barangay Logo">
+
+                <h5 class="mt-2">Republic of the Philippines</h5>
+
+                <p class="mb-0">Province of Benguet</p>
+
+                <p class="mb-0">Municipality of La Trinidad</p>
+
+                <h4>Barangay Tawang</h4>
+
+                <hr>
+
+            </div>
+<h4>Resident Profile</h4>
+<p>Barangay Health Services and Community Health Monitoring</p>
+</div>
+                <!-- EDIT PROFILE -->
+                <div class="d-flex flex-wrap gap-2 justify-content-end mb-3 no-print">
+
+                    <button type="button" class="btn btn-outline-primary" onclick="window.print()">Print My Profile</button>
                     <a href="../update.php?url_id=<?php echo (int)$row['resident_id']; ?>"
                     class="btn edit-btn">
                     Edit Profile
@@ -390,7 +425,7 @@
                     </div>
                 </div>
 
-                <a href="index.php" class="btn btn-secondary">
+                <a href="index.php" class="btn btn-secondary no-print">
                     Back to Dashboard
                 </a>
 
@@ -401,7 +436,7 @@
                     Please contact the administrator.
                 </div>
 
-                <a href="index.php" class="btn btn-secondary">
+                <a href="index.php" class="btn btn-secondary no-print">
                     Back to Dashboard
                 </a>
 

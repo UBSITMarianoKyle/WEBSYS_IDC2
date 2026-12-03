@@ -119,7 +119,7 @@ function h($value) {
                     <div class="col-md-4">
                         <label class="form-label">Mother / Resident</label>
 
-                        <select name="resident_id" class="form-select" required>
+                        <select data-resident-search name="resident_id" class="form-select" required>
 
                             <option value="">Select Resident</option>
 
@@ -195,7 +195,7 @@ function h($value) {
                     <div class="col-md-4">
                         <label class="form-label">Mother</label>
 
-                        <select name="pregnancy_id" class="form-select" required>
+                        <select data-resident-search name="pregnancy_id" class="form-select" required>
 
                             <option value="">Select Mother</option>
 
@@ -287,7 +287,7 @@ function h($value) {
                     <div class="col-md-4">
                         <label class="form-label">Child / Resident</label>
 
-                        <select name="child_resident_id" class="form-select" required>
+                        <select data-resident-search name="child_resident_id" class="form-select" required>
 
                             <option value="">Select Resident</option>
 
@@ -546,4 +546,4 @@ function h($value) {
 
     </div>
 
-</main></div></div></body></html>
+</main></div></div><script src="../search_dropdown.js"></script></body></html>

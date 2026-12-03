@@ -1,7 +1,7 @@
 <?php
     $host = "localhost";
-    $user = "root";
-    $pass = "";
+    $user = getenv("HEALTH_DB_USER") ?: "root";
+    $pass = getenv("HEALTH_DB_PASSWORD") ?: "";
     $db = "barangay_health_db";
     $charset = "utf8mb4";
 
@@ -16,7 +16,14 @@
 		$pdo = new PDO($dsn,$user,$pass,$attributes);
 	} 
 	catch(PDOException $e){
-		die("Database Connection Failed." . $e->getMessage());
+		error_log($e->getMessage()); http_response_code(503); exit("Service temporarily unavailable. Please try again later.");
 	} 
+    if(session_status()===PHP_SESSION_ACTIVE && isset($_SESSION['ID'])) {
+        $check=$pdo->prepare('SELECT role,status FROM users WHERE user_id=?');
+        $check->execute([$_SESSION['ID']]); $account=$check->fetch();
+        if(!$account || $account['status']!=='active' || $account['role']!==($_SESSION['ROLE']??'')) {
+            $_SESSION=[]; session_destroy(); http_response_code(403); exit('Your session is no longer active. Please return to the login page.');
+        }
+    }
 ?>
 

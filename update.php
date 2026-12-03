@@ -10,7 +10,7 @@
     }
 
     $obj = new HealthSystem($pdo);
-    $households = $obj->household_numbers();
+
     $url_id = $_GET['url_id'] ?? 0;
 
     $row = $obj->show_updated_resident($url_id);
@@ -32,7 +32,7 @@
         $birth_date = $_POST['birth_date'];
         $sex = $_POST['sex'];
         $address = trim($_POST['address']);
-        $household_no = trim($_POST['household_no']);
+        $household_no = $row['household_no'];
         $contact = trim($_POST['contact']);
         $health_condition = trim($_POST['health_condition']);
         $allergies = trim($_POST['allergies']);
@@ -53,9 +53,9 @@
         else if(!in_array($sex, ['', 'Male', 'Female', 'Other'], true)){
             $error = "Invalid sex.";
         }
-        else if(!$obj->household_exists($household_no)){ $error = "Select an existing household number."; }
+        else if(!valid_profile_fields($fname,$lname,$birth_date,$sex,$contact,$emergency_contact,$emergency_phone)){ $error="Check your birth date, name and contact numbers."; }
         else if(strlen($fname) > 100 || strlen($lname) > 100 ||
-                strlen($household_no) > 30 || strlen($contact) > 20 ||
+                strlen((string)$household_no) > 30 || strlen($contact) > 20 ||
                 strlen($emergency_contact) > 100 || strlen($emergency_phone) > 20){
             $error = "One or more fields are too long.";
         }
@@ -269,10 +269,10 @@
                     <div class="col-md-6">
                         <label class="form-label">Household Number</label>
 
-                        <input type="text" name="household_no" list="household_numbers" required
+                        <input type="text" readonly
                                class="form-control" maxlength="30"
                                value="<?php echo htmlspecialchars($row['household_no'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
-                        <datalist id="household_numbers"><?php foreach($households as $h){ ?><option value="<?php echo htmlspecialchars($h['household_no']); ?>"><?php } ?></datalist>
+                        <small>Ask health staff to change your household.</small>
                     </div>
 
                     <div class="col-md-6">

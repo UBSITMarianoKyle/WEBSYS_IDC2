@@ -473,7 +473,7 @@
                         <tr>
                             <th>Resident</th>
                             <td>
-                                <select name="resident_id" class="form-select" required>
+                                <select data-resident-search name="resident_id" class="form-select" required>
                                     <option value="" disabled <?php if(empty($_POST['resident_id'])) echo 'selected'; ?>>Select Resident</option>
                                     <?php foreach($residents as $r): ?>
                             <option value="<?php echo (int)$r['resident_id']; ?>"
@@ -612,5 +612,5 @@
     </div>
 </div>
 
-</body>
+<script src="../search_dropdown.js"></script></body>
 </html>

@@ -91,7 +91,7 @@ function h($value) {
                     <div class="col-md-6">
                         <label class="form-label">Resident</label>
 
-                        <select name="resident_id" class="form-select" required>
+                        <select data-resident-search name="resident_id" class="form-select" required>
                             <option value="">Select Resident</option>
 
                             <?php foreach ($residents as $resident): ?>
@@ -236,4 +236,4 @@ function h($value) {
 
     </div>
 
-</main></div></div></body></html>
+</main></div></div><script src="../search_dropdown.js"></script></body></html>

@@ -1,6 +1,13 @@
 <?php
     require_once __DIR__ . "/dbconn.php";
 
+    function valid_profile_fields($first,$last,$birth,$sex,$phone,$emergency,$emergencyPhone) {
+        if(trim($first)==='' || trim($last)==='' || strlen($first)>100 || strlen($last)>100 || strlen($emergency)>100) return false;
+        if($birth!=='') { $d=DateTime::createFromFormat('!Y-m-d',$birth); if(!$d || $d->format('Y-m-d')!==$birth || $birth>date('Y-m-d')) return false; }
+        if(!in_array($sex,['','Male','Female','Other'],true)) return false;
+        foreach([$phone,$emergencyPhone] as $v) if($v!=='' && (strlen($v)>20 || !preg_match('/^\+?[0-9][0-9 ()-]{5,19}$/D',$v))) return false;
+        return true;
+    }
     class HealthSystem
     {
         private $pdo;
@@ -133,7 +140,6 @@
                         birth_date = :birth_date,
                         sex = :sex,
                         address = :address,
-                        household_no = :household_no,
                         contact = :contact,
                         health_condition = :health_condition,
                         allergies = :allergies,
@@ -150,7 +156,6 @@
                 ":birth_date" => $birth_date ?: null,
                 ":sex" => $sex,
                 ":address" => $address,
-                ":household_no" => $household_no,
                 ":contact" => $contact,
                 ":health_condition" => $health_condition,
                 ":allergies" => $allergies,
