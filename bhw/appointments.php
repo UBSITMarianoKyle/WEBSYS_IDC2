@@ -179,7 +179,6 @@ $role='bhw'; $title='Appointments'; require __DIR__.'/../module_header.php'; ?>
 
             </div>
 
-            <!-- FOOTER -->
             <div class="dashboard-footer">
                 Barangay Tawang Health System | BHW Portal
             </div>
